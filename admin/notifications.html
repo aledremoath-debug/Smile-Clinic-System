@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإشعارات - لوحة التحكم</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <svg width="40" height="40" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="45" fill="url(#gradient)" />
+                    <path
+                        d="M50 25C42 25 35 32 35 42c0 8 5 16 7 22 2 6 3 11 3 13s-1 5-3 5c-1.5 0-3-1-3-4s-1-5-3-5-4 3-4 6c0 4 3 6 6 6 4 0 7-3 9-8 2-5 5-12 8-18 3 6 6 13 8 18 2 5 5 8 9 8 3 0 6-2 6-6 0-3-2-6-4-6s-3 2-3 5-1.5 4-3 4c-2 0-3-3-3-5s1-7 3-13c2-6 7-14 7-22 0-10-7-17-15-17z"
+                        fill="white" />
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="100" y2="100">
+                            <stop offset="0%" stop-color="#0ea5e9" />
+                            <stop offset="100%" stop-color="#14b8a6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h2>عيادة الابتسامة</h2>
+                <button class="sidebar-close"
+                    onclick="document.querySelector('.admin-sidebar').classList.remove('active')">
+                    &times;
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html"><svg viewBox="0 0 24 24">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                    </svg>لوحة التحكم</a>
+                <a href="appointments.html"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z" />
+                    </svg>المواعيد</a>
+                <a href="doctors.html"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                    </svg>الأطباء</a>
+                <a href="patients.html"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3z" />
+                    </svg>المرضى</a>
+                <div class="divider"></div>
+                <a href="content.html"><svg viewBox="0 0 24 24">
+                        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z" />
+                    </svg>إدارة المحتوى</a>
+                <a href="notifications.html" class="active"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+                    </svg>الإشعارات</a>
+                <div class="divider"></div>
+                <a href="../index.html"><svg viewBox="0 0 24 24">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                    </svg>الموقع الرئيسي</a>
+                <a href="#" onclick="adminLogout(); return false;" style="color: var(--danger);"><svg
+                        viewBox="0 0 24 24" style="fill: var(--danger);">
+                        <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5z" />
+                    </svg>تسجيل الخروج</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                    <button class="sidebar-toggle"><svg viewBox="0 0 24 24">
+                            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+                        </svg></button>
+                    <h1>نظام الإشعارات</h1>
+                </div>
+            </header>
+
+            <div class="admin-content">
+                <!-- Info Alert -->
+                <div class="alert alert-info" style="margin-bottom: var(--spacing-xl);">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="var(--info)">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                    </svg>
+                    <div>
+                        <strong>ملاحظة:</strong> لتفعيل الإشعارات عبر SMS أو WhatsApp، يجب ربط الموقع بخدمة خارجية مثل
+                        Twilio أو WhatsApp Business API.
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <!-- Notification Templates -->
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <h3>قوالب الإشعارات</h3>
+                        </div>
+                        <div class="data-card-body">
+                            <div class="form-group">
+                                <label class="form-label">رسالة تأكيد الحجز</label>
+                                <textarea class="form-textarea" id="template-confirm" rows="4">مرحباً {name}،
+تم تأكيد موعدك في عيادة الابتسامة
+📅 التاريخ: {date}
+⏰ الوقت: {time}
+👨‍⚕️ الطبيب: {doctor}
+نراكم قريباً!</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">رسالة التذكير (قبل 24 ساعة)</label>
+                                <textarea class="form-textarea" id="template-reminder" rows="4">مرحباً {name}،
+نذكرك بموعدك غداً في عيادة الابتسامة
+📅 {date} الساعة {time}
+يرجى الحضور قبل الموعد بـ 10 دقائق</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">رسالة الإلغاء</label>
+                                <textarea class="form-textarea" id="template-cancel" rows="3">مرحباً {name}،
+نأسف لإبلاغك بإلغاء موعدك. يمكنك حجز موعد جديد عبر موقعنا.</textarea>
+                            </div>
+                            <button class="btn btn-primary" onclick="saveTemplates()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                                </svg>
+                                <span>حفظ القوالب</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Notification Settings -->
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <h3>إعدادات الإشعارات</h3>
+                        </div>
+                        <div class="data-card-body">
+                            <div class="form-group">
+                                <label
+                                    style="display: flex; align-items: center; gap: var(--spacing-md); cursor: pointer;">
+                                    <input type="checkbox" id="notify-confirm" checked
+                                        style="width: 20px; height: 20px;">
+                                    <span>إرسال رسالة عند تأكيد الموعد</span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    style="display: flex; align-items: center; gap: var(--spacing-md); cursor: pointer;">
+                                    <input type="checkbox" id="notify-reminder" checked
+                                        style="width: 20px; height: 20px;">
+                                    <span>إرسال تذكير قبل الموعد بـ 24 ساعة</span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label
+                                    style="display: flex; align-items: center; gap: var(--spacing-md); cursor: pointer;">
+                                    <input type="checkbox" id="notify-cancel" checked
+                                        style="width: 20px; height: 20px;">
+                                    <span>إرسال رسالة عند إلغاء الموعد</span>
+                                </label>
+                            </div>
+                            <hr style="border: none; border-top: 1px solid var(--border-color); margin: 2rem 0;">
+                            <div class="form-group">
+                                <label class="form-label">قناة الإرسال</label>
+                                <select class="form-select" id="notify-channel">
+                                    <option value="whatsapp">واتساب</option>
+                                    <option value="sms">رسائل SMS</option>
+                                    <option value="email">بريد إلكتروني</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" onclick="saveNotificationSettings()"><span>حفظ
+                                    الإعدادات</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Messages -->
+                <div class="data-card" style="margin-top: var(--spacing-xl);">
+                    <div class="data-card-header">
+                        <h3>رسائل التواصل الواردة</h3>
+                    </div>
+                    <div class="data-card-body">
+                        <div class="table-wrapper">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>الاسم</th>
+                                        <th>الهاتف</th>
+                                        <th>الموضوع</th>
+                                        <th>الرسالة</th>
+                                        <th>التاريخ</th>
+                                        <th>الحالة</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="messages-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMessages();
+        });
+
+        function loadMessages() {
+            const tbody = document.getElementById('messages-table-body');
+            const messages = JSON.parse(localStorage.getItem('clinic_messages') || '[]');
+
+            if (messages.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center" style="padding: var(--spacing-2xl);">لا توجد رسائل</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = messages.reverse().map(m => `
+                <tr>
+                    <td data-label="الاسم">${m.name}</td>
+                    <td data-label="الهاتف">${m.phone}</td>
+                    <td data-label="الموضوع">${m.subject || '-'}</td>
+                    <td data-label="الرسالة">${m.message.substring(0, 40)}...</td>
+                    <td data-label="التاريخ">${new Date(m.createdAt).toLocaleDateString('ar-SA')}</td>
+                    <td data-label="الحالة"><span class="badge ${m.read ? 'badge-success' : 'badge-warning'}">${m.read ? 'مقروءة' : 'جديدة'}</span></td>
+                    <td>
+                        <button class="action-btn delete" onclick="deleteMessage(${messages.length - 1 - messages.indexOf(m)})" title="حذف">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 9v10H8V9h8m-1.5-6h-5l-1 1H5v2h14V4h-3.5l-1-1zM18 7H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7z"/></svg>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function saveTemplates() {
+            localStorage.setItem('notification_templates', JSON.stringify({
+                confirm: document.getElementById('template-confirm').value,
+                reminder: document.getElementById('template-reminder').value,
+                cancel: document.getElementById('template-cancel').value
+            }));
+            showAdminNotification('تم حفظ القوالب', 'success');
+        }
+
+        function saveNotificationSettings() {
+            localStorage.setItem('notification_settings', JSON.stringify({
+                confirmEnabled: document.getElementById('notify-confirm').checked,
+                reminderEnabled: document.getElementById('notify-reminder').checked,
+                cancelEnabled: document.getElementById('notify-cancel').checked,
+                channel: document.getElementById('notify-channel').value
+            }));
+            showAdminNotification('تم حفظ الإعدادات', 'success');
+        }
+        function deleteMessage(index) {
+            if (confirm('حذف هذه الرسالة؟')) {
+                const messages = JSON.parse(localStorage.getItem('clinic_messages') || '[]');
+                messages.splice(index, 1);
+                localStorage.setItem('clinic_messages', JSON.stringify(messages));
+                loadMessages();
+                showAdminNotification('تم حذف الرسالة', 'danger');
+            }
+        }
+    </script>
+
+</body>
+
+</html>

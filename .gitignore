@@ -1,0 +1,7 @@
+# .gitignore for simple web project
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+.env

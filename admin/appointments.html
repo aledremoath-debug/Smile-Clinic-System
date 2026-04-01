@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المواعيد - لوحة التحكم</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <svg width="40" height="40" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="45" fill="url(#gradient)" />
+                    <path
+                        d="M50 25C42 25 35 32 35 42c0 8 5 16 7 22 2 6 3 11 3 13s-1 5-3 5c-1.5 0-3-1-3-4s-1-5-3-5-4 3-4 6c0 4 3 6 6 6 4 0 7-3 9-8 2-5 5-12 8-18 3 6 6 13 8 18 2 5 5 8 9 8 3 0 6-2 6-6 0-3-2-6-4-6s-3 2-3 5-1.5 4-3 4c-2 0-3-3-3-5s1-7 3-13c2-6 7-14 7-22 0-10-7-17-15-17z"
+                        fill="white" />
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="100" y2="100">
+                            <stop offset="0%" stop-color="#0ea5e9" />
+                            <stop offset="100%" stop-color="#14b8a6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h2>عيادة الابتسامة</h2>
+                <button class="sidebar-close"
+                    onclick="document.querySelector('.admin-sidebar').classList.remove('active')">
+                    &times;
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html"><svg viewBox="0 0 24 24">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                    </svg>لوحة التحكم</a>
+                <a href="appointments.html" class="active"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z" />
+                    </svg>المواعيد</a>
+                <a href="doctors.html"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                    </svg>الأطباء</a>
+                <a href="patients.html"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3z" />
+                    </svg>المرضى</a>
+                <div class="divider"></div>
+                <a href="content.html"><svg viewBox="0 0 24 24">
+                        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z" />
+                    </svg>إدارة المحتوى</a>
+                <a href="notifications.html"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+                    </svg>الإشعارات</a>
+                <div class="divider"></div>
+                <a href="../index.html"><svg viewBox="0 0 24 24">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                    </svg>الموقع الرئيسي</a>
+                <a href="#" onclick="adminLogout(); return false;" style="color: var(--danger);"><svg
+                        viewBox="0 0 24 24" style="fill: var(--danger);">
+                        <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5z" />
+                    </svg>تسجيل الخروج</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                    <button class="sidebar-toggle"><svg viewBox="0 0 24 24">
+                            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+                        </svg></button>
+                    <h1>إدارة المواعيد</h1>
+                </div>
+                <div class="admin-header-actions">
+                    <button class="theme-toggle"
+                        style="width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--bg-secondary); border: none; cursor: pointer;">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--text-primary)">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="admin-content">
+                <!-- Filters -->
+                <div class="filter-bar">
+                    <select class="form-select" id="filter-status" onchange="applyFilters()">
+                        <option value="">جميع الحالات</option>
+                        <option value="pending">قيد الانتظار</option>
+                        <option value="confirmed">مؤكد</option>
+                        <option value="cancelled">ملغي</option>
+                        <option value="completed">مكتمل</option>
+                    </select>
+                    <select class="form-select" id="filter-doctor" onchange="applyFilters()">
+                        <option value="">جميع الأطباء</option>
+                    </select>
+                    <input type="date" class="form-input" id="filter-date" onchange="applyFilters()">
+                    <button class="btn btn-secondary" onclick="clearFilters()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                        </svg>
+                        <span>مسح الفلاتر</span>
+                    </button>
+                </div>
+
+                <!-- Appointments Table -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <h3>جميع المواعيد</h3>
+                        <span id="appointments-count" class="badge badge-primary">0 موعد</span>
+                    </div>
+                    <div class="data-card-body">
+                        <div class="table-wrapper">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>المريض</th>
+                                        <th>الهاتف</th>
+                                        <th>الخدمة</th>
+                                        <th>الطبيب</th>
+                                        <th>الموعد</th>
+                                        <th>الحالة</th>
+                                        <th>إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointments-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        function formatDate(dateString) {
+            const options = { weekday: 'short', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('ar-SA', options);
+        }
+        function formatTime(timeString) {
+            const [hours, minutes] = timeString.split(':');
+            const hour = parseInt(hours);
+            const ampm = hour >= 12 ? 'م' : 'ص';
+            const hour12 = hour % 12 || 12;
+            return `${hour12}:${minutes} ${ampm}`;
+        }
+        window.formatDate = formatDate;
+        window.formatTime = formatTime;
+
+        // تحميل الأطباء في الفلتر
+        document.addEventListener('DOMContentLoaded', () => {
+            const doctorSelect = document.getElementById('filter-doctor');
+            const doctors = DataManager.getDoctors();
+            doctors.forEach(d => {
+                const option = document.createElement('option');
+                option.value = d.id;
+                option.textContent = d.name;
+                doctorSelect.appendChild(option);
+            });
+
+            loadAppointmentsTable();
+            updateCount();
+        });
+
+        function applyFilters() {
+            const status = document.getElementById('filter-status').value;
+            const doctorId = document.getElementById('filter-doctor').value;
+            const date = document.getElementById('filter-date').value;
+
+            loadAppointmentsTable({ status, doctorId, date });
+            updateCount();
+        }
+
+        function clearFilters() {
+            document.getElementById('filter-status').value = '';
+            document.getElementById('filter-doctor').value = '';
+            document.getElementById('filter-date').value = '';
+            loadAppointmentsTable();
+            updateCount();
+        }
+
+        function updateCount() {
+            const count = document.querySelectorAll('#appointments-table-body tr').length;
+            document.getElementById('appointments-count').textContent = `${count} موعد`;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تعرف على فريق أطباء عيادة الابتسامة - نخبة من أفضل أطباء الأسنان المتخصصين">
+    <title>الأطباء - عيادة الابتسامة</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <svg width="45" height="45" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="45" fill="url(#gradient)" />
+                    <path
+                        d="M50 25C42 25 35 32 35 42c0 8 5 16 7 22 2 6 3 11 3 13s-1 5-3 5c-1.5 0-3-1-3-4s-1-5-3-5-4 3-4 6c0 4 3 6 6 6 4 0 7-3 9-8 2-5 5-12 8-18 3 6 6 13 8 18 2 5 5 8 9 8 3 0 6-2 6-6 0-3-2-6-4-6s-3 2-3 5-1.5 4-3 4c-2 0-3-3-3-5s1-7 3-13c2-6 7-14 7-22 0-10-7-17-15-17z"
+                        fill="white" />
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="100" y2="100">
+                            <stop offset="0%" stop-color="#0ea5e9" />
+                            <stop offset="100%" stop-color="#14b8a6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>عيادة الابتسامة</span>
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">الخدمات</a></li>
+                <li><a href="doctors.html" class="active">الأطباء</a></li>
+                <li><a href="about.html">من نحن</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <button class="theme-toggle" aria-label="تبديل الوضع"></button>
+                <a href="booking.html" class="btn btn-primary">احجز موعد</a>
+                <button class="mobile-toggle" aria-label="القائمة"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1>فريقنا الطبي</h1>
+            <nav class="breadcrumb">
+                <a href="index.html">الرئيسية</a>
+                <span>/</span>
+                <span>الأطباء</span>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Doctors Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>نخبة من أفضل الأطباء</h2>
+                <p>فريق طبي متميز بخبرات واسعة وتخصصات متنوعة</p>
+            </div>
+
+            <div id="doctors-list" class="grid grid-2" style="gap: var(--spacing-2xl);"></div>
+        </div>
+    </section>
+
+    <!-- Why Our Doctors -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2>لماذا أطباؤنا مميزون؟</h2>
+            </div>
+            <div class="grid grid-4">
+                <div class="card reveal text-center">
+                    <div style="font-size: 2.5rem; margin-bottom: var(--spacing-md);">🎓</div>
+                    <h4>شهادات عالمية</h4>
+                    <p>حاصلون على شهادات من أفضل الجامعات العالمية</p>
+                </div>
+                <div class="card reveal text-center">
+                    <div style="font-size: 2.5rem; margin-bottom: var(--spacing-md);">📚</div>
+                    <h4>تدريب مستمر</h4>
+                    <p>يحرصون على التطوير المستمر ومتابعة كل جديد</p>
+                </div>
+                <div class="card reveal text-center">
+                    <div style="font-size: 2.5rem; margin-bottom: var(--spacing-md);">💖</div>
+                    <h4>رعاية إنسانية</h4>
+                    <p>يتعاملون مع المرضى بود واحترام</p>
+                </div>
+                <div class="card reveal text-center">
+                    <div style="font-size: 2.5rem; margin-bottom: var(--spacing-md);">🏆</div>
+                    <h4>خبرة طويلة</h4>
+                    <p>سنوات من الخبرة في مجال طب الأسنان</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section"
+        style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white;">
+        <div class="container text-center">
+            <h2 style="color: white;">اختر طبيبك واحجز الآن</h2>
+            <p style="color: rgba(255,255,255,0.9); margin: var(--spacing-lg) auto; max-width: 500px;">حدد الطبيب
+                المناسب واحجز موعدك بكل سهولة</p>
+            <a href="booking.html" class="btn btn-lg" style="background: white; color: var(--primary);">احجز موعدك</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none;">
+                <p>© 2024 عيادة الابتسامة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/966501234567" class="whatsapp-float" target="_blank">
+        <svg viewBox="0 0 24 24">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+    </a>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // تحميل الأطباء بتفاصيل أكثر
+        document.addEventListener('DOMContentLoaded', () => {
+            const doctorsList = document.getElementById('doctors-list');
+            if (!doctorsList) return;
+
+            const doctors = DataManager.getDoctors();
+            const services = DataManager.getServices();
+            const dayNames = {
+                sunday: 'الأحد', monday: 'الإثنين', tuesday: 'الثلاثاء',
+                wednesday: 'الأربعاء', thursday: 'الخميس', friday: 'الجمعة', saturday: 'السبت'
+            };
+
+            doctorsList.innerHTML = doctors.map(doctor => {
+                const doctorServices = services.filter(s => doctor.services.includes(s.id));
+                const workingDays = Object.entries(doctor.schedule)
+                    .filter(([_, value]) => value !== null)
+                    .map(([day, hours]) => `<span class="badge badge-primary" style="margin: 2px;">${dayNames[day]}</span>`)
+                    .join('');
+
+                return `
+                    <article class="card reveal" style="padding: 0; overflow: hidden;">
+                        <div style="display: grid; grid-template-columns: 200px 1fr;">
+                            <div style="background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; padding: var(--spacing-xl);">
+                                <img src="${doctor.image}" alt="${doctor.name}" 
+                                     style="width: 150px; height: 150px; border-radius: var(--radius-full); object-fit: cover; border: 4px solid white; box-shadow: var(--shadow-lg);"
+                                     onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%230ea5e9%22/><text x=%2250%22 y=%2260%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2230%22>👨‍⚕️</text></svg>'">
+                            </div>
+                            <div style="padding: var(--spacing-xl);">
+                                <h3 style="margin-bottom: var(--spacing-sm);">${doctor.name}</h3>
+                                <p style="color: var(--primary); font-weight: 600; margin-bottom: var(--spacing-sm);">${doctor.specialty}</p>
+                                <p style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-md);">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--text-secondary)">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+                                    </svg>
+                                    ${doctor.experience} سنة خبرة
+                                </p>
+                                <p style="margin-bottom: var(--spacing-md);">${doctor.bio}</p>
+                                
+                                <div style="margin-bottom: var(--spacing-md);">
+                                    <strong style="display: block; margin-bottom: var(--spacing-sm);">الخدمات:</strong>
+                                    ${doctorServices.map(s => `<span class="badge badge-info" style="margin: 2px;">${s.name}</span>`).join('')}
+                                </div>
+                                
+                                <div style="margin-bottom: var(--spacing-lg);">
+                                    <strong style="display: block; margin-bottom: var(--spacing-sm);">أيام العمل:</strong>
+                                    ${workingDays}
+                                </div>
+                                
+                                <a href="booking.html?doctor=${doctor.id}" class="btn btn-primary">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/>
+                                    </svg>
+                                    احجز مع الدكتور
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // تفعيل تأثيرات الظهور
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+            revealElements.forEach(el => observer.observe(el));
+        });
+    </script>
+
+    <style>
+        @media (max-width: 768px) {
+            #doctors-list .card>div {
+                grid-template-columns: 1fr !important;
+            }
+
+            #doctors-list .card>div>div:first-child {
+                padding: var(--spacing-lg) !important;
+            }
+
+            #doctors-list .card>div>div:first-child img {
+                width: 120px !important;
+                height: 120px !important;
+            }
+        }
+    </style>
+</body>
+
+</html>
